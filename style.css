@@ -460,49 +460,70 @@ em.sci { font-family: var(--font-display); font-style: italic; font-weight: 500;
 .store-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 0;
+  margin-left: -13px;
 }
 .store-badge {
+  --badge-art-height: 52px;
   position: relative;
-  min-width: 184px;
-  min-height: 58px;
   display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px;
-  border: 1px solid rgba(255, 255, 255, .24);
-  border-radius: 15px;
-  background: #0a140f;
-  color: #ffffff;
+  flex: none;
+  line-height: 0;
   text-decoration: none;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .24);
-  transition: transform .18s var(--ease-out), border-color .18s ease, background-color .18s ease;
+  transition: transform .18s var(--ease-out);
 }
-.store-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, .48);
-  background: #102018;
+a.store-badge:hover { transform: translateY(-2px); }
+.store-badge img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
 }
-.store-badge.is-pending { cursor: default; }
-.store-badge.is-pending:hover { transform: none; background: #0a140f; border-color: rgba(255, 255, 255, .28); }
-.store-badge svg { width: 24px; height: 24px; flex: 0 0 auto; }
-.store-badge > span { display: flex; flex-direction: column; line-height: 1.1; }
-.store-badge small { font-size: .68rem; opacity: .82; }
-.store-badge strong { margin-top: 3px; font-size: 1.04rem; font-weight: 700; white-space: nowrap; }
-.store-badge .pending-tag {
+.store-badge:focus-visible {
+  outline: 3px solid var(--forest-accent);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+/* Official Apple badge is edge-to-edge; clear space is 1/4 of badge height */
+.store-badge-apple {
+  margin: calc(var(--badge-art-height) / 4);
+}
+.store-badge-apple img {
+  height: var(--badge-art-height);
+  aspect-ratio: 119.66407 / 40;
+}
+.store-badge-apple img.is-localized {
+  width: auto;
+  aspect-ratio: auto;
+}
+/* Official Google Play PNG includes built-in clear space (646x250 canvas) */
+.store-badge-google img {
+  height: calc(var(--badge-art-height) * 250 / 168);
+  aspect-ratio: 646 / 250;
+}
+/* Status pill sits outside official artwork so lettering is never obscured */
+.store-badge-soon {
   position: absolute;
-  top: -10px;
-  right: 12px;
-  padding: 2px 9px;
+  top: -15px;
+  right: 4px;
+  padding: 2px 8px;
+  border: 2px solid var(--forest-1);
   border-radius: 999px;
   background: var(--forest-accent);
-  color: #2b1d00;
-  font-size: .66rem;
+  color: #241800;
+  font-size: .64rem;
   font-weight: 800;
-  font-style: normal;
+  line-height: 1.45;
   letter-spacing: .06em;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .32);
+  pointer-events: none;
+}
+.store-badge-google .store-badge-soon {
+  top: -2px;
+  right: 16px;
 }
 
 .hero-tour-link {
@@ -2153,7 +2174,8 @@ em.sci { font-family: var(--font-display); font-style: italic; font-weight: 500;
 }
 
 @media (max-width: 430px) {
-  .store-badge { min-width: 0; flex: 1 1 154px; }
+  .store-badge { --badge-art-height: 44px; }
+  .store-badges { margin-left: -11px; }
   .compare-card { padding: 18px; }
   .compare-pair { gap: 10px; }
   .compare-meta { padding: 10px; }

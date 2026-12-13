@@ -731,6 +731,32 @@
     }
   }
 
+  var STORE_BADGES = {
+    en: {
+      apple: { src: 'assets/badges/download-on-the-app-store.svg', width: 120, height: 40, localized: false },
+      google: { src: 'assets/badges/get-it-on-google-play.png', width: 646, height: 250, localized: false }
+    },
+    tr: {
+      apple: { src: 'assets/badges/app-store/tr.svg', width: 151.29018, height: 40, localized: true },
+      google: { src: 'assets/badges/google-play/tr.png', width: 646, height: 250, localized: true }
+    }
+  };
+
+  function updateStoreBadges() {
+    var set = STORE_BADGES[currentLang] || STORE_BADGES.en;
+    document.querySelectorAll('img[data-badge="apple"]').forEach(function (img) {
+      img.setAttribute('src', set.apple.src);
+      img.setAttribute('width', String(set.apple.width));
+      img.setAttribute('height', String(set.apple.height));
+      img.classList.toggle('is-localized', set.apple.localized);
+    });
+    document.querySelectorAll('img[data-badge="google"]').forEach(function (img) {
+      img.setAttribute('src', set.google.src);
+      img.setAttribute('width', String(set.google.width));
+      img.setAttribute('height', String(set.google.height));
+    });
+  }
+
   function applyLang(lang) {
     currentLang = lang === 'tr' ? 'tr' : 'en';
     var dict = I18N[currentLang] || I18N.en;
@@ -756,6 +782,7 @@
       document.title = dict.pageTitle;
       var description = document.querySelector('meta[name="description"]');
       if (description) description.setAttribute('content', dict.pageDescription);
+      updateStoreBadges();
       updateHeroScreen(currentHeroScreen, true);
       updateTourScreen(currentTourScreen, true);
       updateMacScreen(currentMacScreen, true);
